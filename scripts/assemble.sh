@@ -234,9 +234,10 @@ assemble_aluda_model_based_development() {
   require_cmd trunk
   require_wasm_target
 
-  local aluda_dir="$SRC_DIR/aludaModelBasedDevelopment"
+  # aluda lives in middleware at aluda/ (formerly its own repository,
+  # aludaModelBasedDevelopment, whose page path is kept).
   local mw_dir="$SRC_DIR/middleware"
-  fetch_repo "aludaModelBasedDevelopment" "main" "$aluda_dir"
+  local aluda_dir="$mw_dir/aluda"
   fetch_repo "middleware" "main" "$mw_dir"
 
   log "Building aludaModelBasedDevelopment (trunk --public-url /aludaModelBasedDevelopment/)"
