@@ -8,7 +8,7 @@ Consolidated GitHub Pages hub serving all public `jvishnefske` web sites, apps, 
 |---|---|---|---|
 | `/` | [`jvishnefske.github.io`](https://github.com/jvishnefske/jvishnefske.github.io) | `main` (`index.html`) | Hub index page (static) |
 | `/SoftwareDefinedRadio/` | [`SoftwareDefinedRadio`](https://github.com/jvishnefske/SoftwareDefinedRadio) | `main` | Rust (`cargo doc` for `firmware` + `sdr_frontend`) |
-| `/aludaModelBasedDevelopment/` | [`aludaModelBasedDevelopment`](https://github.com/jvishnefske/aludaModelBasedDevelopment) (+ sibling `middleware`) | `main` | Rust `1.95.0` + Trunk `v0.21.14` (`--public-url /aludaModelBasedDevelopment/`) |
+| `/aludaModelBasedDevelopment/` | [`middleware`](https://github.com/jvishnefske/middleware) (`aluda/`, formerly `aludaModelBasedDevelopment`) | `main` | Rust `1.95.0` + Trunk `v0.21.14` (`--public-url /aludaModelBasedDevelopment/`) |
 | `/webCAM/` | [`webCAM`](https://github.com/jvishnefske/webCAM) | `main` | Rust `stable` + Trunk `v0.22.2` (`--public-url /webCAM/`) |
 | `/mobileLlm/` (+ `/mobileLlm/dev/`) | [`mobileLlm`](https://github.com/jvishnefske/mobileLlm) | `main` (+ `dev` if present) | Node 22 + Vite (`BASE_PATH=/mobileLlm/`, `/mobileLlm/dev/`) + Playwright verify |
 | `/middleware/` | [`middleware`](https://github.com/jvishnefske/middleware) | `main` + `esp-base-v*` releases | Rust (`wasm-pack` + `mwctl` `wasm32-wasip1`) + Node 24 + Vite (`base: "./"`) + release asset mirror |

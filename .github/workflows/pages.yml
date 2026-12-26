@@ -61,8 +61,10 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
+  # aluda now lives in jvishnefske/middleware at aluda/ (it was
+  # jvishnefske/aludaModelBasedDevelopment); the page keeps its old path.
   build-aluda:
-    name: Build aludaModelBasedDevelopment
+    name: Build aluda (middleware/aluda)
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -71,13 +73,7 @@ jobs:
           path: hub
           persist-credentials: false
 
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: jvishnefske/aludaModelBasedDevelopment
-          path: src/aludaModelBasedDevelopment
-          persist-credentials: false
-
-      # aludaModelBasedDevelopment references ../middleware via Cargo path dependencies.
+      # aluda/ names the middleware crates at the repository root by path.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: jvishnefske/middleware
@@ -91,7 +87,7 @@ jobs:
 
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
-          workspaces: src/aludaModelBasedDevelopment
+          workspaces: src/middleware/aluda
           key: aluda-pages
 
       - name: Install trunk v0.21.14
