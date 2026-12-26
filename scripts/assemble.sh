@@ -128,10 +128,9 @@ require_cmd() {
 
 require_rust_target() {
   local target="$1"
-  if command -v rustup >/dev/null 2>&1; then
-    if ! rustup target list --installed 2>/dev/null | grep -qx "$target"; then
-      die "Rust target ${target} is not installed (run: rustup target add ${target})"
-    fi
+  if command -v rustup >/dev/null 2>&1 \
+    && ! grep -qx "$target" < <(rustup target list --installed 2>/dev/null); then
+    die "Rust target ${target} is not installed (run: rustup target add ${target})"
   fi
 }
 
@@ -174,7 +173,7 @@ assemble_hub() {
   touch "$OUT_DIR/.nojekyll"
 }
 
-assemble_SoftwareDefinedRadio() {
+assemble_software_defined_radio() {
   require_cmd cargo
   local repo_dir="$SRC_DIR/SoftwareDefinedRadio"
   fetch_repo "SoftwareDefinedRadio" "main" "$repo_dir"
@@ -230,7 +229,7 @@ EOF
   done
 }
 
-assemble_aludaModelBasedDevelopment() {
+assemble_aluda_model_based_development() {
   require_cmd cargo
   require_cmd trunk
   require_wasm_target
@@ -253,7 +252,7 @@ assemble_aludaModelBasedDevelopment() {
   cp "$dst/index.html" "$dst/404.html"
 }
 
-assemble_webCAM() {
+assemble_webcam() {
   require_cmd cargo
   require_cmd trunk
   require_wasm_target
@@ -282,7 +281,7 @@ assemble_webCAM() {
   cp -a "$repo_dir/hil/combined-frontend/dist/." "$dst/"
 }
 
-assemble_mobileLlm() {
+assemble_mobile_llm() {
   require_cmd node
   require_cmd npm
 
@@ -290,16 +289,15 @@ assemble_mobileLlm() {
   local dev_dir="$SRC_DIR/mobileLlm-dev"
   fetch_repo "mobileLlm" "main" "$stable_dir"
 
-  if [[ "$FETCH" -eq 1 ]]; then
-    if git ls-remote --exit-code "https://github.com/${OWNER}/mobileLlm.git" refs/heads/dev >/dev/null 2>&1; then
-      fetch_repo "mobileLlm" "dev" "$dev_dir"
-    fi
+  if [[ "$FETCH" -eq 1 ]] \
+    && git ls-remote --exit-code "https://github.com/${OWNER}/mobileLlm.git" refs/heads/dev >/dev/null 2>&1; then
+    fetch_repo "mobileLlm" "dev" "$dev_dir"
   fi
 
   log "Building mobileLlm stable channel (BASE_PATH=/mobileLlm/)"
   (
     cd "$stable_dir"
-    npm ci
+    npm ci --ignore-scripts
     CHANNEL=stable BASE_PATH=/mobileLlm/ npm run build
     if [[ "$VERIFY" -eq 1 ]]; then
       CHANNEL=stable BASE_PATH=/mobileLlm/ npm run verify
@@ -315,7 +313,7 @@ assemble_mobileLlm() {
     log "Building mobileLlm dev channel (BASE_PATH=/mobileLlm/dev/)"
     (
       cd "$dev_dir"
-      npm ci
+      npm ci --ignore-scripts
       CHANNEL=dev BASE_PATH=/mobileLlm/dev/ npm run build
       if [[ "$VERIFY" -eq 1 ]]; then
         CHANNEL=dev BASE_PATH=/mobileLlm/dev/ npm run verify
@@ -371,7 +369,7 @@ assemble_middleware() {
       [[ -n "$latest" ]] || latest="$version"
     done
     if [[ -n "$latest" ]]; then
-      cp -r "$fw/$latest" "$fw/latest"
+      cp -R "$fw/$latest" "$fw/latest"
       cp "$fw/$latest"/* "$fw/"
     fi
   else
@@ -409,10 +407,10 @@ run_site() {
   local site="$1"
   case "$site" in
     hub) assemble_hub ;;
-    SoftwareDefinedRadio) assemble_SoftwareDefinedRadio ;;
-    aludaModelBasedDevelopment) assemble_aludaModelBasedDevelopment ;;
-    webCAM) assemble_webCAM ;;
-    mobileLlm) assemble_mobileLlm ;;
+    SoftwareDefinedRadio) assemble_software_defined_radio ;;
+    aludaModelBasedDevelopment) assemble_aluda_model_based_development ;;
+    webCAM) assemble_webcam ;;
+    mobileLlm) assemble_mobile_llm ;;
     middleware) assemble_middleware ;;
     cam) assemble_cam ;;
     guitar) assemble_guitar ;;

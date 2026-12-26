@@ -50,6 +50,9 @@ project = 'Vishnefske Examples'
 copyright = '2023, John Vishnefske'
 author = 'John Vishnefske'
 
+# Title shared by the LaTeX, manual page and Texinfo outputs.
+DOC_TITLE = 'WordCount Documentation'
+
 # The version info for the project you're documenting, acts as replacement for
 # |version| and |release|, also used in various other places throughout the
 # built documents.
@@ -139,7 +142,7 @@ latex_elements = {
 # (source start file, target name, title,
 #  author, documentclass [howto, manual, or own class]).
 latex_documents = [
-    (master_doc, 'WordCount.tex', 'WordCount Documentation',
+    (master_doc, 'WordCount.tex', DOC_TITLE,
      'Harsha', 'manual'),
 ]
 
@@ -149,7 +152,7 @@ latex_documents = [
 # One entry per manual page. List of tuples
 # (source start file, name, description, authors, manual section).
 man_pages = [
-    (master_doc, 'wordcount', 'WordCount Documentation',
+    (master_doc, 'wordcount', DOC_TITLE,
      [author], 1)
 ]
 
@@ -160,7 +163,7 @@ man_pages = [
 # (source start file, target name, title, author,
 #  dir menu entry, description, category)
 texinfo_documents = [
-    (master_doc, 'WordCount', 'WordCount Documentation',
+    (master_doc, 'WordCount', DOC_TITLE,
      author, 'WordCount', 'One line description of project.',
      'Miscellaneous'),
 ]
