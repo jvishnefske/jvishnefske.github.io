@@ -1,169 +1,282 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Equivocal Solutions</title>
-    <style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>jvishnefske.github.io — Projects &amp; Docs</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --border: #d0d7de;
+      --text: #1f2328;
+      --muted: #59636e;
+      --accent: #0969da;
+      --accent-hover: #0550ae;
+      --badge-bg: #eef2f6;
+      --badge-text: #3d444d;
+    }
 
-body {
-    font-family: Arial, sans-serif;
-}
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1117;
+        --surface: #161b22;
+        --border: #30363d;
+        --text: #e6edf3;
+        --muted: #8b949e;
+        --accent: #58a6ff;
+        --accent-hover: #79c0ff;
+        --badge-bg: #21262d;
+        --badge-text: #c9d1d9;
+      }
+    }
 
-header {
-    background-color: #333;
-    color: #fff;
-    padding: 20px;
-    text-align: center;
-}
+    * {
+      box-sizing: border-box;
+    }
 
-nav ul {
-    list-style-type: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    justify-content: space-between;
-}
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
 
-nav a {
-    color: #fff;
-    text-decoration: none;
-}
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 3.5rem;
+    }
 
-#hero {
-    background-image: linear-gradient(to bottom, #333, #666);
-    height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: #fff;
-}
+    header {
+      margin-bottom: 2rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
 
-#hero h1 {
-    font-size: 36px;
-}
+    h1 {
+      margin: 0 0 0.4rem;
+      font-size: 1.9rem;
+      letter-spacing: -0.02em;
+    }
 
-#about {
-    padding-top: 50px;
-}
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
 
-.container {
-    max-width: 800px;
-    margin: 0 auto;
-    text-align: center;
-}
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+    }
 
-#services {
-    padding-top: 20px;
-}
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
 
-#contact form {
-    background-color: #f7f7f7;
-    padding: 10px;
-    border: none;
-    border-radius: 5px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
+    .card-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
 
-#contact input[type="text"], #contact textarea {
-    width: 100%;
-    height: 30px;
-    padding: 10px;
-    border: none;
-    border-radius: 5px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
+    .card h2 {
+      margin: 0;
+      font-size: 1.1rem;
+    }
 
-#contact button[type="submit"] {
-    background-color: #333;
-    color: #fff;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-}
+    .card h2 a {
+      color: var(--accent);
+      text-decoration: none;
+    }
 
-#footer {
-    background-color: #333;
-    color: #fff;
-    padding: 10px;
-    text-align: center;
-}
+    .card h2 a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
 
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      white-space: nowrap;
+    }
 
-    </style>
+    .card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .card-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      font-size: 0.85rem;
+      margin-top: 0.25rem;
+    }
+
+    .card-links a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .card-links a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
 </head>
 <body>
-    <!-- Header Section -->
+  <main>
     <header>
-        <nav>
-            <ul>
-                <li><a href="#about">About Us</a></li>
-                <li><a href="#services">Services</a></li>
-                <li><a href="#contact">Contact Us</a></li>
-            </ul>
-        </nav>
+      <h1>John Vishnefske — GitHub Pages</h1>
+      <p class="subtitle">Consolidated hub for public web applications, tools, and technical documentation.</p>
     </header>
 
-    <!-- Hero Section -->
-    <section id="hero">
-        <h1>Welcome to Equivocal Solutions</h1>
-        <p>Elevate your control systems with our expert AI-driven solutions.</p>
-        <button>Learn More</button>
+    <section class="grid" aria-label="Published sites">
+      <article class="card">
+        <div class="card-header">
+          <h2><a href="./SoftwareDefinedRadio/">SoftwareDefinedRadio</a></h2>
+          <span class="badge">Rustdoc</span>
+        </div>
+        <p>API documentation for the STM32G474 USB amateur radio transceiver firmware and WASM/Leptos DSP frontend.</p>
+        <div class="card-links">
+          <a href="./SoftwareDefinedRadio/">Open docs &rarr;</a>
+          <a href="https://github.com/jvishnefske/SoftwareDefinedRadio">Source</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h2><a href="./aludaModelBasedDevelopment/">aludaModelBasedDevelopment</a></h2>
+          <span class="badge">WASM App</span>
+        </div>
+        <p>Aluda model-based development egui web application for modeling, simulation, and payload image generation.</p>
+        <div class="card-links">
+          <a href="./aludaModelBasedDevelopment/">Launch app &rarr;</a>
+          <a href="https://github.com/jvishnefske/aludaModelBasedDevelopment">Source</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h2><a href="./webCAM/">webCAM</a></h2>
+          <span class="badge">WASM App</span>
+        </div>
+        <p>Browser-based CNC toolpath generator and MCU control panel compiled from Rust to WebAssembly.</p>
+        <div class="card-links">
+          <a href="./webCAM/">Launch app &rarr;</a>
+          <a href="https://github.com/jvishnefske/webCAM">Source</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h2><a href="./mobileLlm/">mobileLlm</a></h2>
+          <span class="badge">PWA</span>
+        </div>
+        <p>Offline-capable local LLM agent PWA running small language models directly in the browser.</p>
+        <div class="card-links">
+          <a href="./mobileLlm/">Stable &rarr;</a>
+          <a href="./mobileLlm/dev/">Dev channel</a>
+          <a href="https://github.com/jvishnefske/mobileLlm">Source</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h2><a href="./middleware/">middleware</a></h2>
+          <span class="badge">Web Flasher</span>
+        </div>
+        <p>Web flasher, device console, payload editor, simulator, and firmware mirror for ESP32 and Raspberry Pi Pico.</p>
+        <div class="card-links">
+          <a href="./middleware/">Launch app &rarr;</a>
+          <a href="https://github.com/jvishnefske/middleware">Source</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h2><a href="./cam/">cam</a></h2>
+          <span class="badge">Static Archive</span>
+        </div>
+        <p>Published GitHub Pages deployment for webCAM along with preserved interactive sub-apps and previews.</p>
+        <div class="card-links">
+          <a href="./cam/">Open site &rarr;</a>
+          <a href="https://github.com/jvishnefske/cam">Source</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h2><a href="./guitar/">guitar</a></h2>
+          <span class="badge">Static App</span>
+        </div>
+        <p>Parametric Stratocaster CAD generator for laser-cutter and CNC guitar templates.</p>
+        <div class="card-links">
+          <a href="./guitar/">Open app &rarr;</a>
+          <a href="https://github.com/jvishnefske/guitar">Source</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h2><a href="./starhold/">starhold</a></h2>
+          <span class="badge">Static PWA</span>
+        </div>
+        <p>Space strategy PWA for 2&ndash;4 commanders with hot-seat and peer-to-peer online play.</p>
+        <div class="card-links">
+          <a href="./starhold/">Play now &rarr;</a>
+          <a href="https://github.com/jvishnefske/starhold">Source</a>
+        </div>
+      </article>
     </section>
 
-    <!-- About Us Section -->
-    <section id="about" style="padding-top: 100px;">
-        <h2>About Us</h2>
-        <div class="container">
-            <p></p>
-            <ul>
-                <li><strong>John Vishnefske</strong>, CEO and Co-Founder</li>
-                <li>Specializing in AI-driven control software solutions for industrial automation and transportation systems</li>
-                <li>Ambassador for the embedded systems industry</li>
-            </ul>
-        </div>
-    </section>
-
-    <!-- Services Section -->
-    <section id="services" style="padding-top: 100px;">
-        <h2>Services</h2>
-        <div class="container">
-            <p></p>
-            <ul>
-                <li><strong>AI-Driven Control Software Solutions</strong></li>
-                <li>Safety-Critical Control Systems for Industrial Automation and Transportation</li>
-                <li>Expert Guidance on Implementing AI in Embedded Systems</li>
-            </ul>
-        </div>
-    </section>
-
-    <!-- Contact Us Section
-    <section id="contact" style="padding-top: 100px;">
-        <h2>Contact Us</h2>
-        <div class="container">
-            <p>Check back for future updates.</p>
-            <form>
-                <input type="text" placeholder="Name">
-                <input type="email" placeholder="Email">
-                <textarea placeholder="Message"></textarea>
-                <button>Send</button>
-            </form>
-        </div>
-    </section>
-    -->
-    <!-- Footer Section -->
     <footer>
-        <p>&copy; 2023 Equivocal Solutions. All rights reserved.</p>
-        <ul>
-            <li><a href="#" target="_blank">Twitter</a></li>
-            <li><a href="#" target="_blank">LinkedIn</a></li>
-            <li><a href="#" target="_blank">YouTube</a></li>
-        </ul>
+      <span>Equivocal Solutions &middot; John Vishnefske</span>
+      <span>
+        <a href="https://github.com/jvishnefske">github.com/jvishnefske</a>
+        &middot;
+        <a href="https://github.com/jvishnefske/jvishnefske.github.io">Hub source</a>
+      </span>
     </footer>
-
-    <!-- Scripts Section -->
-    <script src="script.js"></script>
+  </main>
 </body>
 </html>
-
