@@ -1,0 +1,4 @@
+# Tests for doc/ (Sphinx) and scripts/assemble.sh.
+sphinx
+pytest
+pytest-cov
