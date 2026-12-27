@@ -8,3 +8,7 @@ processed_data/*.dat
 .*.sw?
 site/
 
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
